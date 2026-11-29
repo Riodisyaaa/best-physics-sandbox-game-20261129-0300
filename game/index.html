@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Bridge &amp; Boulder Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title">🛠 TUMBLEWORKS <span>— Bridge &amp; Boulder</span></div>
+    <nav id="modes">
+      <button id="btn-sandbox" class="mode">Sandbox</button>
+      <button id="btn-bridge" class="mode">🌉 Bridge Gap</button>
+      <button id="btn-cart" class="mode">🛒 Cart to Flag</button>
+    </nav>
+    <div id="hud">
+      <span id="hud-mode">FREE PLAY — SANDBOX</span>
+      <span id="hud-score">Score: —</span>
+      <span id="hud-parts">Parts: 0 · Cost: 0</span>
+      <span id="hud-timer">Time: 0.0s</span>
+    </div>
+  </header>
+  <div id="middle">
+    <aside id="toolbar" aria-label="Build and spawn toolbar"></aside>
+    <div id="stage">
+      <canvas id="game" width="1280" height="800"></canvas>
+      <div id="banner"></div>
+      <div id="hud-hint">Build anything: towers, bridges, catapults, rope swings.</div>
+      <div id="hud-tool">Tool: Beam — Drag to place a wooden beam</div>
+    </div>
+  </div>
+  <footer id="bottombar">
+    <button id="btn-test">▶ Test it!</button>
+    <button id="btn-boulder">🪨 Drop boulder</button>
+    <button id="btn-pause">⏸ Pause</button>
+    <button id="btn-clear">🧹 Clear build</button>
+    <button id="btn-sound">🔊 Sound on</button>
+    <span id="keys">Keys: 1–9 tools · Space pause · C clear · R reset · drag to grab parts</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Tumbleworks — style.css: the frame around the canvas. Plain CSS, no fonts
+   or images from the network; the system font stack is all it needs. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  background: #22303c;
+  color: #f2ede3;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* ---- top bar: title, challenge modes, live score ---- */
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 14px; height: 52px; flex: 0 0 52px;
+  background: #1a2630; border-bottom: 3px solid #e8b23a;
+}
+#title { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: #ffd97a; white-space: nowrap; }
+#title span { font-size: 14px; font-weight: 600; color: #b9c4cc; letter-spacing: 0; }
+#modes { display: flex; gap: 8px; }
+.mode {
+  padding: 7px 12px; border: 2px solid #4a5a68; border-radius: 8px;
+  background: #2b3a47; color: #dfe7ec; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+}
+.mode:hover { border-color: #e8b23a; }
+.mode.active { background: #e8b23a; border-color: #e8b23a; color: #22303c; }
+#hud { margin-left: auto; display: flex; gap: 16px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+#hud-mode { color: #ffd97a; }
+#hud-score { color: #8fe388; }
+
+/* ---- middle: toolbar on the left, stage on the right ---- */
+#middle { flex: 1; display: flex; min-height: 0; }
+#toolbar {
+  flex: 0 0 132px; display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 10px; background: #2b3a47; border-right: 3px solid #1a2630;
+  overflow-y: auto;
+}
+#toolbar::before {
+  content: "BUILD & SPAWN"; font-size: 11px; font-weight: 800;
+  letter-spacing: 1px; color: #8fa3b0; text-align: center; margin-bottom: 2px;
+}
+.tool {
+  padding: 10px 6px; border: 2px solid #4a5a68; border-radius: 9px;
+  background: #3a4c5b; color: #eef3f6; font-size: 15px; font-weight: 700;
+  cursor: pointer; text-align: center;
+}
+.tool:hover { border-color: #ffd97a; }
+.tool.active { background: #e8b23a; border-color: #ffd97a; color: #22303c; }
+#stage { flex: 1; position: relative; min-width: 0; background: #7ec8f7; }
+#game { display: block; width: 100%; height: 100%; cursor: crosshair; }
+
+/* ---- verdict banner + hint overlays ---- */
+#banner {
+  position: absolute; left: 50%; top: 22%; transform: translate(-50%, -50%) scale(0.9);
+  padding: 16px 26px; border-radius: 14px; font-size: 26px; font-weight: 800;
+  text-align: center; opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  max-width: 80%; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+#banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+#banner.good { background: #2f7d32; color: #eaffea; border: 3px solid #8fe388; }
+#banner.bad { background: #8e2f27; color: #ffe9e7; border: 3px solid #ff9a8a; }
+#hud-hint {
+  position: absolute; left: 12px; bottom: 34px; max-width: 640px;
+  padding: 8px 12px; border-radius: 8px; background: rgba(26, 38, 48, 0.82);
+  color: #f2ede3; font-size: 14px; line-height: 1.35;
+}
+#hud-tool {
+  position: absolute; left: 12px; bottom: 8px;
+  padding: 5px 10px; border-radius: 8px; background: rgba(26, 38, 48, 0.82);
+  color: #ffd97a; font-size: 13px; font-weight: 700;
+}
+
+/* ---- bottom bar: actions ---- */
+#bottombar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 14px; height: 46px; flex: 0 0 46px;
+  background: #1a2630; border-top: 3px solid #e8b23a;
+}
+#bottombar button {
+  padding: 7px 13px; border: 2px solid #4a5a68; border-radius: 8px;
+  background: #2b3a47; color: #eef3f6; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+}
+#bottombar button:hover { border-color: #e8b23a; }
+#btn-test { background: #2f7d32; border-color: #8fe388; }
+#keys { margin-left: auto; font-size: 12px; color: #8fa3b0; }
